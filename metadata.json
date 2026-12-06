@@ -1,0 +1,6 @@
+{
+  "name": "Barbería Cesar's",
+  "description": "App oficial PWA de Barbería Cesar's: reservas de clientes, portafolio de barberos, control de alquiler de sillas, contabilidad automática y respaldo fiscal SUDEBAN/SENIAT.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
