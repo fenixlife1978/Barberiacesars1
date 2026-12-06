@@ -1,8 +1,13 @@
 import Database from 'better-sqlite3';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 
-const dataDir = path.resolve(process.cwd(), 'data');
+const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+export const dataDir = isServerless
+  ? path.join(os.tmpdir(), 'barberiacesars_data')
+  : path.resolve(process.cwd(), 'data');
+
 if (!fs.existsSync(dataDir)) {
   fs.mkdirSync(dataDir, { recursive: true });
 }
@@ -10,7 +15,11 @@ if (!fs.existsSync(dataDir)) {
 const dbPath = path.join(dataDir, 'atelier_barberia.db');
 export const db = new Database(dbPath);
 
-db.pragma('journal_mode = WAL');
+try {
+  db.pragma('journal_mode = WAL');
+} catch {
+  // Ignore WAL failure on constrained filesystems
+}
 db.pragma('foreign_keys = ON');
 
 export function initDatabase() {
